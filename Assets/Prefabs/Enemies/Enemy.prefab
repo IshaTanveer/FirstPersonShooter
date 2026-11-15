@@ -107,6 +107,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHealth: 3
+  deathParticles: {fileID: 2086806917037662126, guid: b23e491d6f549964e858055ebd17167c, type: 3}
 --- !u!1001 &8878456479337471977
 PrefabInstance:
   m_ObjectHideFlags: 0

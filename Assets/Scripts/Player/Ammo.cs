@@ -26,35 +26,12 @@ public class Ammo : MonoBehaviour
     {
         while (true)
         {
-            if(totalAmmo <= 0)
-            {
-                yield return null;
-                continue;
-            }
             if(starterAssetsInputs.reload) {
-                if (currentAmmo <= 0 && totalAmmo > currentWeaponSo.MagzineSize)
-                {
-                    currentAmmo = currentWeaponSo.MagzineSize;
-                    totalAmmo = totalAmmo - currentAmmo;
-                }
-                if (currentAmmo <= 0 && totalAmmo > 0)
-                {
-                    currentAmmo = totalAmmo;
-                    totalAmmo = 0;
-                }
-                if(currentAmmo > 0 && currentAmmo < currentWeaponSo.MagzineSize)
-                {
-                    int ammoToLoad = currentWeaponSo.MagzineSize - currentAmmo;
-                    if(totalAmmo > ammoToLoad){ 
-                        currentAmmo = currentWeaponSo.MagzineSize;
-                        totalAmmo -= ammoToLoad;
-                    }
-                    if(totalAmmo <= ammoToLoad)
-                    {
-                        currentAmmo += totalAmmo;
-                        totalAmmo = 0;
-                    }
-                }
+                int ammoToLoad = currentWeaponSo.MagzineSize - currentAmmo;
+                int ammoToMove = Mathf.Min(ammoToLoad, totalAmmo);
+                currentAmmo += ammoToMove;
+                totalAmmo -= ammoToMove;
+                
                 UpdateAmmoUI(totalAmmo, totalAmmoText);
                 UpdateAmmoUI(currentAmmo, currentAmmoText); 
                 starterAssetsInputs.ReloadInput(false);
@@ -71,12 +48,12 @@ public class Ammo : MonoBehaviour
         UpdateAmmoUI(currentAmmo, currentAmmoText);
         UpdateAmmoUI(totalAmmo, totalAmmoText);
     }
-    public void AdjustCurrentAmmo(int amount)
+    public void UpdateCurrentAmmo(int amount)
     {
         currentAmmo += amount;
         UpdateAmmoUI(currentAmmo, currentAmmoText);
     }
-    public void AdjustTotalAmmo(int amount)
+    public void UpdateTotalAmmo(int amount)
     {
         totalAmmo += amount;
         UpdateAmmoUI(totalAmmo, totalAmmoText);

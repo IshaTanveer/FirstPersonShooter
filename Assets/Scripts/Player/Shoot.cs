@@ -23,7 +23,7 @@ public class Shoot : MonoBehaviour
         if(Physics.Raycast(Camera.main.transform.position, Camera.main.transform.forward, out hit, Mathf.Infinity, interactionLayers, QueryTriggerInteraction.Ignore)){
             //Debug.Log(hit.collider.name);
             hitParticles = Instantiate(weaponSO.HitParticles, hit.point, Quaternion.identity); 
-            EnemyHealth EnemyHealth = hit.collider.GetComponent<EnemyHealth>();
+            EnemyHealth EnemyHealth = hit.collider.GetComponentInParent<EnemyHealth>();
             EnemyHealth?.TakeDamage(weaponSO.Damage);
             Invoke("DestroyHitParticles", 0.5f);
         }

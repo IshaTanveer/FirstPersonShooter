@@ -14,13 +14,11 @@ public class FollowPlayer : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         EnemyHealth = GetComponent<EnemyHealth>();
     }
-    void Start(){
-        StartCoroutine(FollowTarget());
-    }
-    IEnumerator FollowTarget(){
-        while(!EnemyHealth.isDead){
+    void Update()
+    {
+        if(!EnemyHealth.isDead && agent.isOnNavMesh)
+        {
             agent.SetDestination(player.transform.position);
-            yield return null;
         }
     }
 }

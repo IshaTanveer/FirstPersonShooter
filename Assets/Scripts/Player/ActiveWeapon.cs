@@ -14,7 +14,7 @@ public class ActiveWeapon : MonoBehaviour
     float timeSinceLastShoot = 0f;
     StarterAssetsInputs starterAssetsInputs;
     Animator animator;
-    const string SHOOT_STRING = "Recoil";
+    const string SHOOT_STRING = "Recoil 3";
     WeaponSO currentWeaponSO;
     float originalFOV;
     float defaultRotationSpeed;
@@ -56,7 +56,7 @@ public class ActiveWeapon : MonoBehaviour
             animator.Play(SHOOT_STRING, 0, 0f);
             timeSinceLastShoot = 0f;
             currentWeapon.HandleShoot();
-            ammo.AdjustCurrentAmmo(-1);
+            ammo.UpdateCurrentAmmo(-1);
             yield return null;
         }
     }
@@ -70,7 +70,7 @@ public class ActiveWeapon : MonoBehaviour
             this.currentWeaponSO = weaponSO;
             ammo.AdjustAmmo(weaponSO);
         }
-        Debug.Log("Player picked up " + weaponSO.name);
+        //Debug.Log("Player picked up " + weaponSO.name);
     }
     IEnumerator HandleZoom()
     {
